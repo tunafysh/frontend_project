@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the cosmos - An interactive space exploration website with stunning visuals and educational content">
+    <meta name="keywords" content="space, astronomy, solar system, planets, exploration, cosmos">
+    <meta name="author" content="Space Explorer">
+    
+    <title>Cosmic Explorer - Journey Through Space</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Starfield Background -->
+    <div class="starfield" id="starfield"></div>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="#home">
+                    <i class="fas fa-rocket"></i>
+                    Cosmic<span class="highlight">Explorer</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#solar-system" class="nav-link">Solar System</a></li>
+                <li class="nav-item"><a href="#missions" class="nav-link">Missions</a></li>
+                <li class="nav-item"><a href="#facts" class="nav-link">Space Facts</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <!-- Mobile Menu Toggle -->
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="astronaut-float">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <h1 class="hero-title">
+                    Explore the <span class="highlight">Infinite Universe</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Embark on an interactive journey through space, discover planets, learn about missions, and uncover the mysteries of the cosmos
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('solar-system')">
+                        <i class="fas fa-globe"></i> Explore Solar System
+                    </button>
+                    <button class="btn btn-secondary" onclick="launchRocket()">
+                        <i class="fas fa-rocket"></i> Launch Mission
+                    </button>
+                </div>
+            </div>
+            <!-- Animated planets floating -->
+            <div class="floating-objects">
+                <div class="planet planet-1" title="Mars"></div>
+                <div class="planet planet-2" title="Jupiter"></div>
+                <div class="planet planet-3" title="Saturn"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solar System Section -->
+    <section id="solar-system" class="solar-system">
+        <div class="container">
+            <h2 class="section-title">Our Solar System</h2>
+            <p class="section-subtitle">Click on any planet to learn more about it</p>
+            
+            <!-- Interactive Solar System -->
+            <div class="solar-system-container">
+                <div class="sun" data-planet="sun">
+                    <div class="sun-core"></div>
+                </div>
+                
+                <div class="orbit orbit-1">
+                    <div class="planet-system mercury" data-planet="mercury"></div>
+                </div>
+                
+                <div class="orbit orbit-2">
+                    <div class="planet-system venus" data-planet="venus"></div>
+                </div>
+                
+                <div class="orbit orbit-3">
+                    <div class="planet-system earth" data-planet="earth">
+                        <div class="moon"></div>
+                    </div>
+                </div>
+                
+                <div class="orbit orbit-4">
+                    <div class="planet-system mars" data-planet="mars"></div>
+                </div>
+                
+                <div class="orbit orbit-5">
+                    <div class="planet-system jupiter" data-planet="jupiter"></div>
+                </div>
+                
+                <div class="orbit orbit-6">
+                    <div class="planet-system saturn" data-planet="saturn">
+                        <div class="ring"></div>
+                    </div>
+                </div>
+                
+                <div class="orbit orbit-7">
+                    <div class="planet-system uranus" data-planet="uranus"></div>
+                </div>
+                
+                <div class="orbit orbit-8">
+                    <div class="planet-system neptune" data-planet="neptune"></div>
+                </div>
+            </div>
+
+            <!-- Planet Info Panel -->
+            <div class="planet-info" id="planetInfo">
+                <button class="close-btn" onclick="closePlanetInfo()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h3 id="planetName">Select a planet</h3>
+                <div id="planetDetails">
+                    <p>Click on any celestial body in the solar system above to learn fascinating facts!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Missions Section -->
+    <section id="missions" class="missions">
+        <div class="container">
+            <h2 class="section-title">Historic Space Missions</h2>
+            <p class="section-subtitle">Humanity's greatest achievements in space exploration</p>
+            
+            <div class="missions-grid">
+                <!-- Mission Card 1 -->
+                <div class="mission-card" data-aos="fade-up">
+                    <div class="mission-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="mission-year">1969</div>
+                    <h3>Apollo 11</h3>
+                    <p>First humans landed on the Moon. Neil Armstrong and Buzz Aldrin made history with "one small step."</p>
+                    <div class="mission-stats">
+                        <span><i class="fas fa-users"></i> 3 Crew</span>
+                        <span><i class="fas fa-clock"></i> 8 Days</span>
+                    </div>
+                </div>
+
+                <!-- Mission Card 2 -->
+                <div class="mission-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mission-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <div class="mission-year">1977</div>
+                    <h3>Voyager 1</h3>
+                    <p>Exploring beyond our solar system, carrying humanity's message to the stars on the Golden Record.</p>
+                    <div class="mission-stats">
+                        <span><i class="fas fa-ruler"></i> 24B km</span>
+                        <span><i class="fas fa-infinity"></i> Ongoing</span>
+                    </div>
+                </div>
+
+                <!-- Mission Card 3 -->
+                <div class="mission-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mission-icon">
+                        <i class="fas fa-space-shuttle"></i>
+                    </div>
+                    <div class="mission-year">1990</div>
+                    <h3>Hubble Telescope</h3>
+                    <p>Revolutionary space telescope that has captured the most stunning images of our universe.</p>
+                    <div class="mission-stats">
+                        <span><i class="fas fa-camera"></i> 1.5M Images</span>
+                        <span><i class="fas fa-star"></i> Deep Space</span>
+                    </div>
+                </div>
+
+                <!-- Mission Card 4 -->
+                <div class="mission-card" data-aos="fade-up">
+                    <div class="mission-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div class="mission-year">1998</div>
+                    <h3>ISS</h3>
+                    <p>International Space Station - a collaborative laboratory orbiting Earth with continuous human presence.</p>
+                    <div class="mission-stats">
+                        <span><i class="fas fa-users"></i> 6-7 Crew</span>
+                        <span><i class="fas fa-flag"></i> 15 Nations</span>
+                    </div>
+                </div>
+
+                <!-- Mission Card 5 -->
+                <div class="mission-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mission-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="mission-year">2012</div>
+                    <h3>Curiosity Rover</h3>
+                    <p>Mars rover searching for signs of ancient microbial life and studying Mars' climate and geology.</p>
+                    <div class="mission-stats">
+                        <span><i class="fas fa-mountain"></i> Mars</span>
+                        <span><i class="fas fa-microscope"></i> Active</span>
+                    </div>
+                </div>
+
+                <!-- Mission Card 6 -->
+                <div class="mission-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mission-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="mission-year">2021</div>
+                    <h3>James Webb</h3>
+                    <p>Most powerful space telescope ever built, peering deeper into the universe than ever before.</p>
+                    <div class="mission-stats">
+                        <span><i class="fas fa-eye"></i> Infrared</span>
+                        <span><i class="fas fa-atom"></i> First Light</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Facts Section -->
+    <section id="facts" class="facts">
+        <div class="container">
+            <h2 class="section-title">Mind-Blowing Space Facts</h2>
+            <p class="section-subtitle">Discover the wonders and mysteries of our universe</p>
+            
+            <div class="facts-container">
+                <!-- Fact Slider -->
+                <div class="fact-slider">
+                    <button class="slider-btn prev" onclick="previousFact()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="fact-display">
+                        <div class="fact-icon" id="factIcon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 id="factTitle">Amazing Space Fact</h3>
+                        <p id="factText">Loading fascinating facts...</p>
+                        <div class="fact-counter">
+                            <span id="factNumber">1</span> / <span id="factTotal">10</span>
+                        </div>
+                    </div>
+                    
+                    <button class="slider-btn next" onclick="nextFact()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Stats Display -->
+                <div class="space-stats">
+                    <div class="stat-box">
+                        <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                        <div class="stat-number" data-target="8">0</div>
+                        <div class="stat-label">Planets</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon"><i class="fas fa-moon"></i></div>
+                        <div class="stat-number" data-target="200">0</div>
+                        <div class="stat-label">Moons</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon"><i class="fas fa-meteor"></i></div>
+                        <div class="stat-number" data-target="1000000">0</div>
+                        <div class="stat-label">Asteroids</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="stat-number" data-target="100">0</div>
+                        <div class="stat-label">Billion Stars</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Join the Expedition</h2>
+            <p class="section-subtitle">Get in touch with fellow space enthusiasts</p>
+            
+            <div class="contact-content">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">
+                            <i class="fas fa-user"></i> Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Your name" 
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="your.email@space.com" 
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">
+                            <i class="fas fa-comment"></i> Message
+                        </label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            rows="5" 
+                            placeholder="Share your thoughts about space exploration..." 
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-paper-plane"></i> Send Transmission
+                    </button>
+                </form>
+                
+                <!-- Space Station Contact -->
+                <div class="contact-info">
+                    <div class="space-station">
+                        <i class="fas fa-satellite-dish"></i>
+                        <h3>Mission Control</h3>
+                        <p>Connect with us from anywhere in the galaxy</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contact@cosmicexplorer.space</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Earth, Solar System, Milky Way</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-broadcast-tower"></i>
+                        <div>
+                            <h4>Frequency</h4>
+                            <p>Always Online</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>
+                        <i class="fas fa-rocket"></i>
+                        Cosmic<span class="highlight">Explorer</span>
+                    </h3>
+                    <p>Exploring the final frontier, one click at a time. Built with HTML, CSS, and JavaScript.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#solar-system"><i class="fas fa-sun"></i> Solar System</a></li>
+                        <li><a href="#missions"><i class="fas fa-space-shuttle"></i> Missions</a></li>
+                        <li><a href="#facts"><i class="fas fa-book"></i> Facts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-graduation-cap"></i> Learn More</a></li>
+                        <li><a href="#"><i class="fas fa-images"></i> Gallery</a></li>
+                        <li><a href="#"><i class="fas fa-newspaper"></i> News</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cosmic Explorer. Reaching for the stars. 🚀</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Rocket Launch Animation -->
+    <div class="rocket-launch" id="rocketLaunch">
+        <i class="fas fa-rocket"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
